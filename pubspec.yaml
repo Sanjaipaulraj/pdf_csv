@@ -1,0 +1,36 @@
+name: pdf_csv
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dart_pdf:
+     git:
+      url: https://github.com/auditplus/dart_pdf.git 
+      ref: template  
+  path_provider: ^2.1.5
+  excel: ^4.0.6
+  file_picker: ^10.3.7
+  shared_preferences: ^2.5.3
+  provider: ^6.1.5+1
+  
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/example/template.yaml
+    - assets/example/data.json
+    - assets/fonts/CourierPrime-Bold.ttf
+    - assets/fonts/CourierPrime-Regular.ttf
+    - assets/fonts/Arial-Bold.ttf
+    - assets/fonts/Arial-Regular.ttf
+    - assets/fonts/NotoSansTamil.ttf

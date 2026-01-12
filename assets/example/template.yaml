@@ -1,0 +1,1062 @@
+pages:
+  - children:
+      - border:
+          left: true
+          right: true
+          top: true
+          bottom: true
+        child:
+          crossAxisAlignment: "center"
+          children:
+            - field: "organization"
+              style:
+                fontSize: 17.0
+                font: "Arial"
+                fontStyle: "Bold"
+              name: "Text"
+            - condition: "branchAddress != null"
+              child:
+                field: "branchAddress"
+                style:
+                  fontSize: 12.0
+                  font: "Arial"
+                  fontStyle: "Regular"
+                name: "Text"
+              name: "Visibility"
+            - condition: "branchCity != null"
+              child:
+                mainAxisAlignment: "center"
+                children:
+                  - field: "branchCity"
+                    style:
+                      fontSize: 12.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                  - content: " - "
+                    style:
+                      fontSize: 12.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                  - field: "branchPincode"
+                    style:
+                      fontSize: 12.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                name: "Row"
+              name: "Visibility"
+            - condition: "branchPhone != null"
+              child:
+                mainAxisAlignment: "center"
+                children:
+                  - content: "Phone: "
+                    style:
+                      fontSize: 12.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                  - field: "branchPhone"
+                    style:
+                      fontSize: 12.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                name: "Row"
+              name: "Visibility"
+            - condition: "branchMobileNos != null"
+              child:
+                mainAxisAlignment: "center"
+                children:
+                  - content: "Mobile: "
+                    style:
+                      fontSize: 12.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                  - field: "branchMobileNos"
+                    style:
+                      fontSize: 12.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                name: "Row"
+              name: "Visibility"
+            - condition: "branchEmail != null"
+              child:
+                mainAxisAlignment: "center"
+                children:
+                  - content: "Email: "
+                    style:
+                      fontSize: 12.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                  - field: "branchEmail"
+                    style:
+                      fontSize: 12.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                name: "Row"
+              name: "Visibility"
+            - condition: "branchGstNo != null"
+              child:
+                mainAxisAlignment: "center"
+                children:
+                  - content: "GSTIN: "
+                    style:
+                      fontSize: 12.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                  - field: "branchGstNo"
+                    style:
+                      fontSize: 12.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                name: "Row"
+              name: "Visibility"
+            - condition: "branchLicNo != null"
+              child:
+                mainAxisAlignment: "center"
+                children:
+                  - content: "LIC.NO: "
+                    style:
+                      fontSize: 12.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                  - field: "branchLicNo"
+                    style:
+                      fontSize: 12.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                name: "Row"
+              name: "Visibility"
+          name: "Column"
+        name: "Container"
+      - border:
+          left: true
+          right: true
+          top: true
+          bottom: true
+        child:
+          children:
+            - flex: 55
+              child:
+                padding:
+                  left: 2.0
+                  top: 2.0
+                  right: 2.0
+                  botton: 2.0
+                border:
+                  right: true
+                child:
+                  crossAxisAlignment: "start"
+                  children:
+                    - condition: "partyName != null"
+                      child:
+                        padding:
+                          left: 2.0
+                          top: 2.0
+                          right: 2.0
+                          botton: 1.0
+                        child:
+                          content: "To"
+                          style:
+                            fontSize: 13.0
+                            font: "Arial"
+                            fontStyle: "Bold"
+                          name: "Text"
+                        name: "Container"
+                      name: "Visibility"
+                    - condition: "partyName != null"
+                      child:
+                        padding:
+                          left: 2.0
+                          top: 2.0
+                          right: 2.0
+                          botton: 1.0
+                        child:
+                          field: "partyName"
+                          style:
+                            fontSize: 12.0
+                            font: "Arial"
+                            fontStyle: "Regular"
+                          name: "Text"
+                        name: "Container"
+                      name: "Visibility"
+                    - condition: "partyAddress != null"
+                      child:
+                        padding:
+                          left: 2.0
+                          top: 2.0
+                          right: 2.0
+                          botton: 1.0
+                        child:
+                          field: "partyAddress"
+                          style:
+                            fontSize: 12.0
+                            font: "Arial"
+                            fontStyle: "Regular"
+                          name: "Text"
+                        name: "Container"
+                      name: "Visibility"
+                    - condition: "partyCity != null"
+                      child:
+                        children:
+                          - padding:
+                              left: 2.0
+                              top: 2.0
+                              right: 2.0
+                              botton: 1.0
+                            child:
+                              field: "partyCity"
+                              style:
+                                fontSize: 12.0
+                                font: "Arial"
+                                fontStyle: "Regular"
+                              name: "Text"
+                            name: "Container"
+                          - padding:
+                              left: 2.0
+                              top: 2.0
+                              right: 2.0
+                              botton: 1.0
+                            child:
+                              content: " - "
+                              style:
+                                fontSize: 12.0
+                                font: "Arial"
+                                fontStyle: "Regular"
+                              name: "Text"
+                            name: "Container"
+                          - padding:
+                              left: 2.0
+                              top: 2.0
+                              right: 2.0
+                              botton: 1.0
+                            child:
+                              field: "partyPincode"
+                              style:
+                                fontSize: 12.0
+                                font: "Arial"
+                                fontStyle: "Regular"
+                              name: "Text"
+                            name: "Container"
+                        name: "Row"
+                      name: "Visibility"
+                    - mainAxisAlignment: "spaceBetween"
+                      children:
+                        - name: "Visibility"
+                          condition: "partyMobileNos != null"
+                          child:
+                            crossAxisAlignment: "start"
+                            children:
+                              - padding:
+                                  left: 2.0
+                                  right: 2.0
+                                  botton: 1.0
+                                child:
+                                  content: "Mobile:"
+                                  style:
+                                    fontSize: 10.0
+                                    font: "Arial"
+                                    fontStyle: "Bold"
+                                  name: "Text"
+                                name: "Container"
+                              - padding:
+                                  left: 2.0
+                                  right: 2.0
+                                  botton: 1.0
+                                child:
+                                  field: "partyMobileNos"
+                                  style:
+                                    fontSize: 10.0
+                                    font: "Arial"
+                                    fontStyle: "Regular"
+                                  name: "Text"
+                                name: "Container"
+                            name: "Row"
+                        - name: "Visibility"
+                          condition: "partyGstNo != null"
+                          child:
+                            crossAxisAlignment: "start"
+                            children:
+                              - padding:
+                                  left: 2.0
+                                  right: 2.0
+                                  botton: 1.0
+                                child:
+                                  content: "GSTIN: "
+                                  style:
+                                    fontSize: 12.0
+                                    font: "Arial"
+                                    fontStyle: "Bold"
+                                  name: "Text"
+                                name: "Container"
+                              - padding:
+                                  left: 2.0
+                                  right: 2.0
+                                  botton: 1.0
+                                child:
+                                  field: "partyGstNo"
+                                  style:
+                                    fontSize: 12.0
+                                    font: "Arial"
+                                    fontStyle: "Regular"
+                                  name: "Text"
+                                name: "Container"
+                            name: "Row"
+                      name: "Row"
+                  name: "Column"
+                name: "Container"
+              name: "Expanded"
+            - flex: 45
+              child:
+                name: "Column"
+                children:
+                  - name: Row
+                    flex: {0: 5,1: 5}
+                    children:
+                        - name: Container
+                          padding:
+                            left: 5.0                    
+                            right: 2.0                    
+                            top: 3.0                    
+                            bottom: 3.0
+                          border:
+                            right: true
+                            bottom: true
+                          child:
+                            name: Text
+                            content: "INVOICE NO"
+                            style:
+                              fontSize: 11.0
+                              font: "Arial"
+                              fontStyle: "Bold"                    
+                        - name: Container
+                          padding:
+                            left: 5.0                    
+                            right: 2.0                    
+                            top: 3.0                    
+                            bottom: 3.0
+                          border:
+                            right: true
+                            bottom: true
+                          child:
+                            name: Text
+                            field: "voucherNo"
+                            style:
+                              fontSize: 11.0
+                              font: "Arial"
+                              fontStyle: "Bold"                    
+                  - name: Row
+                    flex: {0: 5,1: 5}
+                    children:
+                        - name: Container
+                          padding:
+                            left: 5.0                    
+                            right: 2.0                    
+                            top: 3.0                    
+                            bottom: 3.0
+                          border:
+                            right: true
+                            bottom: true
+                          child:
+                            name: Text
+                            content: "INVOICE DATE"
+                            style:
+                              fontSize: 11.0
+                              font: "Arial"
+                              fontStyle: "Bold"                    
+                        - name: Container
+                          padding:
+                            left: 5.0                    
+                            right: 2.0                    
+                            top: 3.0                    
+                            bottom: 3.0
+                          border:
+                            right: true
+                            bottom: true
+                          child:
+                            name: Text
+                            field: "voucherDate"
+                            style:
+                              fontSize: 11.0
+                              font: "Arial"
+                              fontStyle: "Bold"                    
+                  - name: Row
+                    flex: {0: 5,1: 5}
+                    children:
+                        - name: Container
+                          padding:
+                            left: 5.0                    
+                            right: 2.0                    
+                            top: 3.0                    
+                          border:
+                            right: true
+                          child:
+                            name: Text
+                            content: "MODE"
+                            style:
+                              fontSize: 11.0
+                              font: "Arial"
+                              fontStyle: "Bold"                    
+                        - name: Container
+                          padding:
+                            left: 5.0                    
+                            right: 2.0                    
+                            top: 3.0                    
+                          border:
+                            right: true
+                          child:
+                            name: Text
+                            field: "voucherNo"
+                            style:
+                              fontSize: 11.0
+                              font: "Arial"
+                              fontStyle: "Bold"                    
+              name: "Expanded"
+          crossAxisAlignment: "start"
+          name: "Row"
+        name: "Container"
+      - cellStyle:
+          padding:
+            left: 3.0
+            top: 3.0
+            right: 3.0
+            botton: 3.0
+        border:
+          width: 1.0
+        columns:
+          - field: "#rowNo"
+            style:
+              fontSize: 9.0
+              font: "Arial"
+              fontStyle: "Regular"
+            name: "Text"
+          - field: "item.name"
+            style:
+              fontSize: 9.0
+              font: "NotoSans"
+              fontStyle: "Regular"
+            name: "Text"
+          - field: "item.hsnCode"
+            textAlign: "center"
+            style:
+              fontSize: 9.0
+              font: "Arial"
+              fontStyle: "Regular"
+            name: "Text"
+          - field: "item.rate"
+            textAlign: "center"
+            style:
+              fontSize: 9.0
+              font: "Arial"
+              fontStyle: "Regular"
+            name: "Text"
+          - field: "item.qty"
+            textAlign: "right"
+            style:
+              fontSize: 9.0
+              font: "Arial"
+              fontStyle: "Regular"
+            name: "Text"
+          - children:
+              - field: "item.taxRatio"
+                style:
+                  fontSize: 9.0
+                  font: "Arial"
+                  fontStyle: "Regular"
+                name: "Text"
+              - content: "%"
+                style:
+                  fontSize: 9.0
+                  font: "Arial"
+                  fontStyle: "Regular"
+                name: "Text"
+            mainAxisAlignment: "center"
+            name: "Row"
+          - field: "item.netAmount"
+            textAlign: "right"
+            style:
+              fontSize: 9.0
+              font: "Arial"
+              fontStyle: "Regular"
+            name: "Text"
+        rowKey: "item"
+        field: "items"
+        columnWidths: [2,10,4,4,4,4,5]
+        headers:
+          - content: "S.NO"
+            style:
+              fontSize: 10.0
+              font: "Arial"
+              fontStyle: "Bold"
+            name: "Text"
+          - content: "PARTICULARS"
+            style:
+              fontSize: 10.0
+              font: "Arial"
+              fontStyle: "Bold"
+            name: "Text"
+          - content: "HSN"
+            textAlign: "center"
+            style:
+              fontSize: 10.0
+              font: "Arial"
+              fontStyle: "Bold"
+            name: "Text"
+          - content: "RATE"
+            textAlign: "right"
+            style:
+              fontSize: 10.0
+              font: "Arial"
+              fontStyle: "Bold"
+            name: "Text"
+          - content: "QTY"
+            textAlign: "center"
+            style:
+              fontSize: 10.0
+              font: "Arial"
+              fontStyle: "Bold"
+            name: "Text"
+          - content: "GST%"
+            textAlign: "center"
+            style:
+              fontSize: 10.0
+              font: "Arial"
+              fontStyle: "Bold"
+            name: "Text"
+          - content: "AMOUNT"
+            textAlign: "right"
+            style:
+              fontSize: 10.0
+              font: "Arial"
+              fontStyle: "Bold"
+            name: "Text"
+        footers:
+          - field: ""
+            textAlign: "center"
+            style:
+              fontSize: 10.0
+              font: "Arial"
+              fontStyle: "Bold"
+            name: "Text"
+          - content: "SUB TOTAL"
+            textAlign: "left"
+            style:
+              fontSize: 10.0
+              font: "Arial"
+              fontStyle: "Bold"
+            name: "Text"
+          - field: ""
+            textAlign: "center"
+            style:
+              fontSize: 10.0
+              font: "Arial"
+              fontStyle: "Bold"
+            name: "Text"
+          - field: "totalAssetValue"
+            textAlign: "right"
+            style:
+              fontSize: 10.0
+              font: "Arial"
+              fontStyle: "Bold"
+            name: "Text"
+          - field: "totalQty"
+            textAlign: "center"
+            style:
+              fontSize: 10.0
+              font: "Arial"
+              fontStyle: "Bold"
+            name: "Text"
+          - field: "totalGst"
+            textAlign: "center"
+            style:
+              fontSize: 10.0
+              font: "Arial"
+              fontStyle: "Bold"
+            name: "Text"
+          - field: "total"
+            textAlign: "right"
+            style:
+              fontSize: 10.0
+              font: "Arial"
+              fontStyle: "Bold"
+            name: "Text"
+        name: "Table"
+      - border:
+          left: true
+          right: true
+          top: true
+          bottom: true
+        child:
+          crossAxisAlignment: "start"
+          children:
+            - flex: 55
+              child:
+                cellStyle:
+                  padding:
+                    left: 3.0
+                    top: 3.0
+                    right: 3.0
+                    botton: 3.0
+                border:
+                  width: 1.0
+                columns:
+                  - field: "ts.ratio"
+                    style:
+                      fontSize: 9.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                  - field: "ts.assetValue"
+                    style:
+                      fontSize: 9.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                  - field: "ts.cgst"
+                    style:
+                      fontSize: 9.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                  - field: "ts.sgst"
+                    style:
+                      fontSize: 9.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                  - field: "ts.igst"
+                    style:
+                      fontSize: 9.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                  - field: "ts.cess"
+                    style:
+                      fontSize: 9.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
+                rowKey: "ts"
+                field: "taxSummary"
+                columnWidths: [4,6,4,4,4,4]
+                headers:
+                  - content: "GST%"
+                    style:
+                      fontSize: 10.0
+                      font: "Arial"
+                      fontStyle: "Bold"
+                    name: "Text"
+                  - content: "VALUE"
+                    style:
+                      fontSize: 10.0
+                      font: "Arial"
+                      fontStyle: "Bold"
+                    name: "Text"
+                  - content: "CGST"
+                    style:
+                      fontSize: 10.0
+                      font: "Arial"
+                      fontStyle: "Bold"
+                    name: "Text"
+                  - content: "SGST"
+                    style:
+                      fontSize: 10.0
+                      font: "Arial"
+                      fontStyle: "Bold"
+                    name: "Text"
+                  - content: "IGST"
+                    style:
+                      fontSize: 10.0
+                      font: "Arial"
+                      fontStyle: "Bold"
+                    name: "Text"
+                  - content: "CESS"
+                    style:
+                      fontSize: 10.0
+                      font: "Arial"
+                      fontStyle: "Bold"
+                    name: "Text"
+                name: "Table"
+              name: "Expanded"
+            - flex: 45
+              child:
+                padding:
+                  left: 2.0
+                  top: 2.0
+                  right: 2.0
+                  botton: 2.0
+                border:
+                  left: true
+                child:
+                  children:
+                    - condition: "totalAssetValue != null"
+                      child:
+                        flex:
+                          0: 5
+                          1: 0
+                          2: 5
+                        children:
+                          - content: "Taxable Amount"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                          - content: ":"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                          - field: "totalAssetValue"
+                            textAlign: "end"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                        name: "Row"
+                      name: "Visibility"
+                    - condition: "shippingCharges != null"
+                      child:
+                        flex:
+                          0: 5
+                          1: 0
+                          2: 5
+                        children:
+                          - content: "Shipping Charges"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                          - content: ":"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                          - field: "shippingCharge"
+                            textAlign: "end"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                        name: "Row"
+                      name: "Visibility"
+                    - condition: "totalCgst != null"
+                      child:
+                        flex:
+                          0: 5
+                          1: 0
+                          2: 5
+                        children:
+                          - content: "Total CGST"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                          - content: ":"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                          - field: "totalCgst"
+                            textAlign: "end"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                        name: "Row"
+                      name: "Visibility"
+                    - condition: "totalSgst != null"
+                      child:
+                        flex:
+                          0: 5
+                          1: 0
+                          2: 5
+                        children:
+                          - content: "Total SGST"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                          - content: ":"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                          - field: "totalSgst"
+                            textAlign: "end"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                        name: "Row"
+                      name: "Visibility"
+                    - condition: "totalIgst != null"
+                      child:
+                        flex:
+                          0: 5
+                          1: 0
+                          2: 5
+                        children:
+                          - content: "Total IGST"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                          - content: ":"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                          - field: "totalIgst"
+                            textAlign: "end"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                        name: "Row"
+                      name: "Visibility"
+                    - condition: "totalCess != null"
+                      child:
+                        flex:
+                          0: 5
+                          1: 0
+                          2: 5
+                        children:
+                          - content: "Total CESS"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                          - content: ":"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                          - field: "totalCess"
+                            textAlign: "end"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                        name: "Row"
+                      name: "Visibility"
+                    - condition: "discount != null"
+                      child:
+                        flex:
+                          0: 5
+                          1: 0
+                          2: 5
+                        children:
+                          - content: "Bill Discount"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                          - content: ":"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                          - field: "discount"
+                            textAlign: "end"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                        name: "Row"
+                      name: "Visibility"
+                    - condition: "accountAdjustment != null"
+                      child:
+                        flex:
+                          0: 5
+                          1: 0
+                          2: 5
+                        children:
+                          - content: "Adjustment"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                          - content: ":"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                          - field: "accountAdjustment"
+                            textAlign: "end"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                        name: "Row"
+                      name: "Visibility"
+                    - condition: "rounded != null"
+                      child:
+                        flex:
+                          0: 5
+                          1: 0
+                          2: 5
+                        children:
+                          - content: "Rounded"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                          - content: ":"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                          - field: "rounded"
+                            textAlign: "end"
+                            style:
+                              fontSize: 10.0
+                              font: "Arial"
+                              fontStyle: "Regular"
+                            name: "Text"
+                        name: "Row"
+                      name: "Visibility"
+                    - condition: "netAmount != null"
+                      child:
+                        flex:
+                          0: 5
+                          1: 0
+                          2: 5
+                        children:
+                          - content: "NET AMOUNT"
+                            style:
+                              fontSize: 13.0
+                              font: "Arial"
+                              fontStyle: "Bold"
+                            name: "Text"
+                          - content: ":"
+                            style:
+                              fontSize: 13.0
+                              font: "Arial"
+                              fontStyle: "Bold"
+                            name: "Text"
+                          - mainAxisAlignment: "end"
+                            children:
+                              - content: "Rs."
+                                textAlign: "end"
+                                style:
+                                  fontSize: 13.0
+                                  font: "Arial"
+                                  fontStyle: "Bold"
+                                name: "Text"
+                              - field: "netAmount"
+                                textAlign: "end"
+                                style:
+                                  fontSize: 13.0
+                                  font: "Arial"
+                                  fontStyle: "Bold"
+                                name: "Text"
+                            name: "Row"
+                        name: "Row"
+                      name: "Visibility"
+                  name: "Column"
+                name: "Container"
+              name: "Expanded"
+          name: "Row"
+        name: "Container"
+      - border:
+          left: true
+          right: true
+          top: true
+          bottom: true
+        height: 50
+        child:
+          crossAxisAlignment: "end"
+          mainAxisAlignment: "end"
+          children:
+            - name: Text
+              content: "For  "
+              style:
+                fontSize: 12.0
+                font: "Arial"
+                fontStyle: "Bold"
+            - name: Text
+              field: "organization"
+              style:
+                fontSize: 12.0
+                font: "Arial"
+                fontStyle: "Bold"
+          name: "Row"
+        name: "Container"
+    mode: "multi"
+    format:
+      width: 210.0
+      height: 297.0
+    orientation: "portrait"
+    margin:
+      left: 5.0
+      top: 5.0
+      right: 5.0
+      bottom: 5.0
+    footer:
+      padding:
+        botton: 5.0
+      child:
+        mainAxisAlignment: "end"
+        children:
+          - content: "Page"
+            style:
+              fontSize: 10.0
+              font: "Arial"
+              fontStyle: "Regular"
+            name: "Text"
+          - field: "#pageNo"
+            style:
+              fontSize: 10.0
+              font: "Arial"
+              fontStyle: "Regular"
+            name: "Text"
+          - content: "/"
+            style:
+              fontSize: 10.0
+              font: "Arial"
+              fontStyle: "Regular"
+            name: "Text"
+          - field: "#pageCount"
+            style:
+              fontSize: 10.0
+              font: "Arial"
+              fontStyle: "Regular"
+            name: "Text"
+        name: "Row"
+      name: "Container"
