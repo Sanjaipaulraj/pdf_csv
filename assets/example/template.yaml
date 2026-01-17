@@ -646,9 +646,15 @@ pages:
                       font: "Arial"
                       fontStyle: "Regular"
                     name: "Text"
+                  - field: "ts.total"
+                    style:
+                      fontSize: 9.0
+                      font: "Arial"
+                      fontStyle: "Regular"
+                    name: "Text"
                 rowKey: "ts"
                 field: "taxSummary"
-                columnWidths: [4,6,4,4,4,4]
+                columnWidths: [4,6,4,4,4,4,4]
                 headers:
                   - content: "GST%"
                     style:
@@ -681,6 +687,12 @@ pages:
                       fontStyle: "Bold"
                     name: "Text"
                   - content: "CESS"
+                    style:
+                      fontSize: 10.0
+                      font: "Arial"
+                      fontStyle: "Bold"
+                    name: "Text"
+                  - content: "TOTAL"
                     style:
                       fontSize: 10.0
                       font: "Arial"

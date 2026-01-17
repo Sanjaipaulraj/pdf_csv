@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:excel/excel.dart';
 import 'package:file_picker/file_picker.dart';
 
-Future<Map<String, dynamic>> convertXlsxToJson(Map<String, dynamic> formData) async {
+Future<Map<String, dynamic>> convertXlsxToJson(Map<String, dynamic> formData, int table1, int table2) async {
   final result = await FilePicker.platform.pickFiles(type: FileType.custom, allowedExtensions: ['xls', 'xlsx']);
 
   if (result == null) {
@@ -13,21 +13,24 @@ Future<Map<String, dynamic>> convertXlsxToJson(Map<String, dynamic> formData) as
   final bytes = await File(result.files.single.path!).readAsBytes();
   final excel = Excel.decodeBytes(bytes);
 
-  // final items = extractItems(excel);
-  final data = extractItems(excel);
+  final data = extractItemsWithStartRows(excel, table1, table2);
   final items = data['items'];
   final num totalQty = data['totalQty'];
   final num totalTaxable = data['totalTaxable'];
   final num totalTaxAmount = data['totalTaxAmount'];
   final num totalNetAmount = data['totalNetAmount'];
+  final taxSummary = data['gstTable'];
+
+  // print(taxSummary);
 
   return {
     ...formData,
-    "items": items,
     "totalAssetValue": totalTaxable.toStringAsFixed(2),
     "totalQty": totalQty.toStringAsFixed(2),
     "totalGst": totalTaxAmount.toStringAsFixed(2),
     "total": totalNetAmount.toStringAsFixed(2),
+    "items": items,
+    "taxSummary": taxSummary,
   };
 }
 
@@ -73,7 +76,12 @@ double cellDouble(Data? cell) {
   return 0.0;
 }
 
-Map<String, dynamic> extractItems(Excel excel) {
+double _roundOff(double amount) {
+  final rounded = amount.roundToDouble();
+  return double.parse((rounded - amount).toStringAsFixed(2));
+}
+
+Map<String, dynamic> extractItemsWithStartRows(Excel excel, int table1StartRow, int table2StartRow) {
   final sheet = excel.tables.values.first;
   final rows = sheet.rows;
 
@@ -84,19 +92,13 @@ Map<String, dynamic> extractItems(Excel excel) {
   double totalTaxable = 0;
   double totalTaxAmount = 0;
 
-  bool itemStarted = false;
   int expectedSerial = 1;
+  int expectSerial = 1;
 
-  for (final row in rows) {
+  for (int r = table1StartRow; r < rows.length; r++) {
+    final row = rows[r];
+
     final serial = cellInt(getCell(row, 0));
-
-    // Start items table
-    if (!itemStarted && serial == 1) {
-      itemStarted = true;
-      expectedSerial = 1;
-    }
-
-    if (!itemStarted) continue;
 
     // Stop when serial breaks
     if (serial != expectedSerial) break;
@@ -126,13 +128,38 @@ Map<String, dynamic> extractItems(Excel excel) {
     expectedSerial++;
   }
 
+  final List<Map<String, dynamic>> gstTable = [];
+
+  for (int r = table2StartRow; r < rows.length; r++) {
+    final row = rows[r];
+
+    final serial = cellInt(getCell(row, 0));
+
+    // Stop when serial breaks
+    if (serial != expectSerial) break;
+
+    // // Stop on empty row
+    // final isEmpty = row.every((cell) => cell == null || cell.value == null || cell.value.toString().isEmpty);
+    // if (isEmpty) break;
+
+    gstTable.add({
+      "ratio": cellDouble(getCell(row, 1)),
+      "assetValue": cellDouble(getCell(row, 2)),
+      "cgst": cellDouble(getCell(row, 3)),
+      "sgst": cellDouble(getCell(row, 4)),
+      "igst": cellDouble(getCell(row, 5)),
+      "cess": cellDouble(getCell(row, 6)),
+      "total": cellDouble(getCell(row, 7)),
+    });
+  }
+
   return {
     "items": items,
     "totalQty": totalQty,
     "totalTaxable": totalTaxable,
     "totalTaxAmount": totalTaxAmount,
     "totalNetAmount": totalNetAmount,
-    // "roundOff": _roundOff(totalNetAmount),
-    // "gstTable": _buildGstTable(items),
+    "roundOff": _roundOff(totalNetAmount),
+    "gstTable": gstTable,
   };
 }
